@@ -3,7 +3,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const preloader = document.getElementById('preloader');
     const assetsToLoad = [
         'assets/book_bg.webp',
-        'assets/floral_divider.webp'
+        'assets/floral_divider.webp',
+        'assets/groom.webp',
+        'assets/bride.webp'
     ];
 
     const loadPromises = assetsToLoad.map(src => {
