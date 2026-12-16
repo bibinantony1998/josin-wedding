@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Josin &amp; Akhila · Wedding Invitation</title>
+    <meta name="description"
+        content="St. Ephrem Church, Kaveekunnu · Thursday, 31 December 2026. Tap to open your invitation and celebrate with us!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://josinwedsakhila.vercel.app/">
+    <meta property="og:title" content="Josin &amp; Akhila · Wedding Invitation">
+    <meta property="og:description"
+        content="St. Ephrem Church, Kaveekunnu · Thursday, 31 December 2026. Tap to open your invitation and celebrate with us!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Preloader Overlay -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="heart-pulse"></div>
+            <p>Preparing Your Invitation...</p>
+        </div>
+    </div>
+    <!-- Audio Elements -->
+    <audio id="bgMusic" loop>
+        <source src="assets/wedding_invite_bgm.mp3?v=4">
+    </audio>
+    <audio id="flipSound">
+        <source src="assets/page-flip.mp3?v=6">
+    </audio>
+
+    <!-- Audio Toggle Button -->
+    <button id="audioToggle" class="audio-btn" aria-label="Toggle Audio">
+        <svg id="icon-unmuted" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2"
+            fill="none" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="icon-muted" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2"
+            fill="none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <!-- Ambient Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Main Book Container -->
+    <div class="book-container">
+
+        <!-- Navigation Buttons -->
+        <button class="nav-btn prev-btn" id="prevBtn" aria-label="Previous Page">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <button class="nav-btn next-btn" id="nextBtn" aria-label="Next Page">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+
+        <div id="book">
+            <!-- Cover (Hard) — Invitation + Wreath -->
+            <div class="my-page" data-density="hard">
+
+                <!-- Finger Indicator -->
+                <div class="finger-indicator" id="fingerIndicator">
+                    <span class="swipe-text">Swipe to open</span>
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M9.5 2C8.67157 2 8 2.67157 8 3.5V11H7C5.89543 11 5 11.8954 5 13V15.5C5 18.5376 7.46243 21 10.5 21H13.5C16.5376 21 19 18.5376 19 15.5V9.5C19 8.67157 18.3284 8 17.5 8C17.4475 8 17.3957 8.00268 17.3448 8.0079C17.1517 7.43328 16.6087 7 15.95 7C15.8975 7 15.8457 7.00268 15.7948 7.0079C15.6017 6.43328 15.0587 6 14.4 6C14.3475 6 14.2957 6.00268 14.2448 6.0079C14.0517 5.43328 13.5087 5 12.85 5H12V3.5C12 2.67157 11.3284 2 10.5 2H9.5Z"
+                            fill="#b76e79" stroke="white" stroke-width="1.5" />
+                    </svg>
+                </div>
+
+                <div class="page-content center-content">
+                    <p class="romantic-quote" style="font-size: 1.1rem; margin-bottom: 6px; opacity: 0.75;">Together
+                        with their families</p>
+                    <h2 style="margin: 0;">Josin &amp; Akhila</h2>
+                    <p class="romantic-quote"
+                        style="font-size: 1rem; margin-top: 4px; margin-bottom: 18px; opacity: 0.7;">joyfully invite you
+                        to witness<br>their union in holy matrimony</p>
+                    <!-- Ornate Wreath with Intertwined Initials -->
+                    <div class="invite-wreath" aria-label="Ornamental wreath">
+                        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" class="invite-wreath-svg">
+                            <!-- Wreath leaves - left arc -->
+                            <g fill="#d4af37" opacity="0.55">
+                                <ellipse cx="38" cy="90" rx="10" ry="5" transform="rotate(-30 38 90)" />
+                                <ellipse cx="44" cy="68" rx="10" ry="5" transform="rotate(-55 44 68)" />
+                                <ellipse cx="57" cy="50" rx="10" ry="5" transform="rotate(-75 57 50)" />
+                                <ellipse cx="75" cy="38" rx="10" ry="5" transform="rotate(-90 75 38)" />
+                                <ellipse cx="44" cy="112" rx="10" ry="5" transform="rotate(-10 44 112)" />
+                                <ellipse cx="56" cy="130" rx="10" ry="5" transform="rotate(15 56 130)" />
+                                <ellipse cx="73" cy="143" rx="10" ry="5" transform="rotate(35 73 143)" />
+                            </g>
+                            <!-- Wreath leaves - right arc -->
+                            <g fill="#b76e79" opacity="0.5">
+                                <ellipse cx="142" cy="90" rx="10" ry="5" transform="rotate(30 142 90)" />
+                                <ellipse cx="136" cy="68" rx="10" ry="5" transform="rotate(55 136 68)" />
+                                <ellipse cx="123" cy="50" rx="10" ry="5" transform="rotate(75 123 50)" />
+                                <ellipse cx="105" cy="38" rx="10" ry="5" transform="rotate(90 105 38)" />
+                                <ellipse cx="136" cy="112" rx="10" ry="5" transform="rotate(10 136 112)" />
+                                <ellipse cx="124" cy="130" rx="10" ry="5" transform="rotate(-15 124 130)" />
+                                <ellipse cx="107" cy="143" rx="10" ry="5" transform="rotate(-35 107 143)" />
+                            </g>
+                            <!-- Ribbon bow at bottom -->
+                            <path
+                                d="M80 152 C72 148, 64 152, 68 158 C72 164, 80 160, 90 156 C100 160, 108 164, 112 158 C116 152, 108 148, 100 152 L90 156Z"
+                                fill="#b76e79" opacity="0.6" />
+                            <!-- Central circle frame -->
+                            <circle cx="90" cy="90" r="65" fill="rgba(255,255,240,0.9)" stroke="#d4af37"
+                                stroke-width="1.8" />
+                            <circle cx="90" cy="90" r="59" fill="none" stroke="#d4af37" stroke-width="0.6"
+                                opacity="0.5" />
+                            <!-- Intertwined J & A -->
+                            <text x="90" y="102" text-anchor="middle" font-family="'Cormorant Garamond', serif"
+                                font-weight="600" font-size="38" letter-spacing="2" fill="#d4af37">J&amp;A</text>
+                            <!-- Star accents top -->
+                            <polygon
+                                points="90,26 91.5,30 95,30 92.5,32.5 93.5,36 90,33.5 86.5,36 87.5,32.5 85,30 88.5,30"
+                                fill="#d4af37" opacity="0.7" />
+                        </svg>
+                    </div>
+                    <img src="assets/floral_divider.webp" alt="" class="floral-divider" style="opacity: 0.5;">
+                    <p style="font-size: 0.82rem; letter-spacing: 0.12em; color: var(--rose); margin-top: 10px;">31
+                        &middot; DECEMBER &middot; 2026</p>
+                </div>
+            </div>
+
+            <!-- Page 2: From Our Families -->
+            <div class="my-page">
+                <div class="page-content center-content">
+                    <h3 style="margin-bottom: 20px;">With Our Families' Blessings</h3>
+
+                    <p
+                        style="font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose); margin-bottom: 4px;">
+                        Groom's Family</p>
+                    <p class="invitation-text" style="font-size: 1.1rem; line-height: 1.5; margin-bottom: 6px;">
+                        <span
+                            style="font-size: 0.85em; font-style: italic; font-weight: 400; opacity: 0.72;">Late</span>
+                        <strong>Jose Thomas</strong> &amp; <strong>Jessy Jose</strong><br>
+                        <span style="font-size: 0.9rem; opacity: 0.85;">Jomy &amp; Jisha</span><br>
+                        <span style="font-size: 0.8rem; opacity: 0.65; font-style: italic;">Caitlin &amp; Caiden</span>
+                    </p>
+                    <p class="family-name" style="font-size: 0.8rem; margin-bottom: 20px;">
+                        Oottukulathil, Kaveekunnu, Pala
+                    </p>
+
+                    <div style="width: 40px; height: 1px; background: var(--rose); opacity: 0.35; margin: 0 auto 20px;">
+                    </div>
+
+                    <p
+                        style="font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose); margin-bottom: 4px;">
+                        Bride's Family</p>
+                    <p class="invitation-text" style="font-size: 1.1rem; line-height: 1.5; margin-bottom: 6px;">
+                        <strong>Sebastian P Xavier</strong> &amp; <strong>Jessamma Sebastian</strong>
+                    </p>
+                    <p class="family-name" style="font-size: 0.8rem; margin-bottom: 0;">
+                        Paradayil, Madappally
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 3: Josin & Akhila portraits -->
+            <div class="my-page">
+                <div class="page-content center-content" style="gap: 0; padding: 24px 22px;">
+                    <div
+                        style="display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; justify-content: center; width: 100%;">
+                        <!-- Groom Monogram Card -->
+                        <div style="flex: 1; min-width: 0; text-align: center; padding: 0 4px;">
+                            <div class="portrait-medallion" aria-label="Josin's monogram">
+                                <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" width="110" height="110">
+                                    <!-- Outer circle frame -->
+                                    <circle cx="55" cy="55" r="50" fill="rgba(255,255,240,0.92)" stroke="#d4af37"
+                                        stroke-width="2.5" />
+                                    <!-- Inner decorative ring -->
+                                    <circle cx="55" cy="55" r="43" fill="none" stroke="#d4af37" stroke-width="0.8"
+                                        opacity="0.55" />
+                                    <!-- Four small dot ornaments at compass points (inside frame) -->
+                                    <circle cx="55" cy="9" r="2.5" fill="#d4af37" opacity="0.75" />
+                                    <circle cx="55" cy="101" r="2.5" fill="#d4af37" opacity="0.75" />
+                                    <circle cx="9" cy="55" r="2.5" fill="#d4af37" opacity="0.75" />
+                                    <circle cx="101" cy="55" r="2.5" fill="#d4af37" opacity="0.75" />
+                                    <!-- Initial -->
+                                    <text x="55" y="67" text-anchor="middle" font-family="'Cormorant Garamond', serif"
+                                        font-weight="600" font-size="48" fill="#d4af37">J</text>
+                                    <!-- Thin underline with centre dot -->
+                                    <line x1="35" y1="84" x2="75" y2="84" stroke="#d4af37" stroke-width="0.9"
+                                        opacity="0.55" />
+                                    <circle cx="55" cy="84" r="1.8" fill="#d4af37" opacity="0.7" />
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 1.1rem; margin: 6px 0 3px;">Josin</h3>
+                            <p class="family-name" style="font-size: 0.72rem; line-height: 1.35;">Son of <span
+                                    style="font-size: 0.9em; opacity: 0.8;">Late</span> Jose Thomas &amp; Jessy Jose</p>
+                        </div>
+                        <div style="flex: 0 0 auto; text-align: center; padding-top: 38px;">
+                            <p class="romantic-quote" style="font-size: 2rem; color: var(--rose); line-height: 1;">&amp;
+                            </p>
+                        </div>
+                        <!-- Bride Monogram Card -->
+                        <div style="flex: 1; min-width: 0; text-align: center; padding: 0 4px;">
+                            <div class="portrait-medallion" aria-label="Akhila's monogram">
+                                <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" width="110" height="110">
+                                    <!-- Outer circle frame -->
+                                    <circle cx="55" cy="55" r="50" fill="rgba(255,255,240,0.92)" stroke="#b76e79"
+                                        stroke-width="2.5" />
+                                    <!-- Inner decorative ring -->
+                                    <circle cx="55" cy="55" r="43" fill="none" stroke="#b76e79" stroke-width="0.8"
+                                        opacity="0.55" />
+                                    <!-- Four small dot ornaments at compass points (inside frame) -->
+                                    <circle cx="55" cy="9" r="2.5" fill="#b76e79" opacity="0.75" />
+                                    <circle cx="55" cy="101" r="2.5" fill="#b76e79" opacity="0.75" />
+                                    <circle cx="9" cy="55" r="2.5" fill="#b76e79" opacity="0.75" />
+                                    <circle cx="101" cy="55" r="2.5" fill="#b76e79" opacity="0.75" />
+                                    <!-- Initial -->
+                                    <text x="55" y="67" text-anchor="middle" font-family="'Cormorant Garamond', serif"
+                                        font-weight="600" font-size="48" fill="#b76e79">A</text>
+                                    <!-- Thin underline with centre dot -->
+                                    <line x1="35" y1="84" x2="75" y2="84" stroke="#b76e79" stroke-width="0.9"
+                                        opacity="0.55" />
+                                    <circle cx="55" cy="84" r="1.8" fill="#b76e79" opacity="0.7" />
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 1.1rem; margin: 6px 0 3px;">Akhila</h3>
+                            <p class="family-name" style="font-size: 0.72rem; line-height: 1.35;">Daughter of Sebastian
+                                P Xavier &amp; Jessamma Sebastian</p>
+                        </div>
+                    </div>
+                    <img src="assets/floral_divider.webp" alt="" class="floral-divider"
+                        style="position: static; transform: none; width: 70%; opacity: 0.45; margin: 0 auto;">
+                    <p class="romantic-quote"
+                        style="font-size: 1.05rem; margin-top: 14px; line-height: 1.7; text-align: center;">
+                        &ldquo;Two lives, one beautiful story.
+                        We cannot imagine this day without you.&rdquo;
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 4: Personal Note from the Couple -->
+            <div class="my-page">
+                <div class="page-content center-content">
+                    <h2 style="margin-bottom: 18px;">A Note From Us</h2>
+                    <p class="invitation-text" style="font-size: 0.92rem; line-height: 1.9; margin-bottom: 20px;">
+                        You are not just a guest at our wedding &mdash;
+                        you are a part of the story that brought us here.
+                        Every memory, every laugh, every moment we have shared
+                        with you has led us to this beautiful day.
+                    </p>
+                    <p class="invitation-text" style="font-size: 0.92rem; line-height: 1.9; margin-bottom: 24px;">
+                        We would be so honoured to have you by our side
+                        as we begin the greatest adventure of our lives.
+                    </p>
+                    <p class="romantic-quote" style="font-size: 1.3rem;">With all our love,</p>
+                    <p class="romantic-quote" style="font-size: 1.5rem; margin-top: 4px;">Josin &amp; Akhila</p>
+                </div>
+            </div>
+
+            <!-- Page 5: Calendar & Countdown -->
+            <div class="my-page">
+                <div class="page-content center-content calendar-page">
+                    <div class="date-header">
+                        <span class="day">THURSDAY</span>
+                        <span class="divider">|</span>
+                        <span class="date-num">31</span>
+                        <span class="divider">|</span>
+                        <span class="month">DEC</span>
+                    </div>
+                    <div class="year">2026</div>
+
+                    <div class="schedule">
+                        <div class="event">
+                            <span class="event-name">WEDDING</span>
+                            <span class="event-time">4:00 PM</span>
+                        </div>
+                        <div class="event">
+                            <span class="event-name">RECEPTION</span>
+                            <span class="event-time">6:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="countdown-section">
+                        <h4>Countdown</h4>
+                        <div id="countdown" class="countdown-timer">
+                            Loading...
+                        </div>
+                    </div>
+
+                    <div class="calendar-wrapper">
+                        <div class="calendar-header">December 2026</div>
+                        <div class="calendar-grid">
+                            <div class="day-name">Mo</div>
+                            <div class="day-name">Tu</div>
+                            <div class="day-name">We</div>
+                            <div class="day-name">Th</div>
+                            <div class="day-name">Fr</div>
+                            <div class="day-name">Sa</div>
+                            <div class="day-name">Su</div>
+
+                            <div class="empty"></div>
+                            <div>1</div>
+                            <div>2</div>
+                            <div>3</div>
+                            <div>4</div>
+                            <div>5</div>
+                            <div>6</div>
+                            <div>7</div>
+                            <div>8</div>
+                            <div>9</div>
+                            <div>10</div>
+                            <div>11</div>
+                            <div>12</div>
+                            <div>13</div>
+                            <div>14</div>
+                            <div>15</div>
+                            <div>16</div>
+                            <div>17</div>
+                            <div>18</div>
+                            <div>19</div>
+                            <div>20</div>
+                            <div>21</div>
+                            <div>22</div>
+                            <div>23</div>
+                            <div>24</div>
+                            <div>25</div>
+                            <div>26</div>
+                            <div>27</div>
+                            <div>28</div>
+                            <div>29</div>
+                            <div>30</div>
+                            <div class="highlighted"><span>31</span></div>
+                        </div>
+                    </div>
+
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Josin+%26+Akhila+Wedding&dates=20261231T103000Z/20261231T123000Z&details=Join+us+as+we+celebrate+our+love!&location=St.+Ephrem+Church,+Kaveekunnu"
+                        target="_blank" rel="noopener noreferrer" class="add-to-calendar">Add to Calendar</a>
+                </div>
+            </div>
+
+            <!-- Page 6: Wedding Map Location -->
+            <div class="my-page">
+                <div class="page-content center-content">
+                    <h3 style="margin-bottom: 0;">Wedding Ceremony</h3>
+
+                    <div
+                        style="margin: 15px 0; padding: 15px; background: rgba(255,255,255,0.5); border-radius: 8px; border: 1px solid rgba(183, 110, 121, 0.2); width: 100%;">
+                        <p
+                            style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose); margin-bottom: 5px;">
+                            When</p>
+                        <p style="font-size: 1rem; font-family: 'Lora', serif; margin-bottom: 2px;">Thursday, 31 Dec
+                            2026
+                        </p>
+                        <p
+                            style="font-size: 1rem; font-family: 'Lora', serif; font-weight: 600; margin-bottom: 12px; color: var(--gold);">
+                            4:00 PM</p>
+
+                        <p
+                            style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose); margin-bottom: 5px;">
+                            Where</p>
+                        <p
+                            style="font-size: 1.1rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; margin-bottom: 2px; color: #4a3c31;">
+                            St. Ephrem Church</p>
+                        <p
+                            style="font-size: 0.9rem; font-family: 'Cormorant Garamond', serif; font-style: italic; color: #666;">
+                            Kaveekunnu</p>
+                    </div>
+
+                    <a href="https://www.google.com/maps/place/St.+Ephrem+Church+Kaveekunnu/data=!4m2!3m1!1s0x0:0xd373e6068bf16290?sa=X&ved=1t:2428&hl=en_GB&ictx=111"
+                        target="_blank" rel="noopener noreferrer" class="map-link-box"
+                        aria-label="Open Map for Wedding Ceremony"
+                        style="height: 50px; flex-direction: row; gap: 8px; font-size: 0.95rem;">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="var(--rose)"
+                            stroke-width="2" fill="none">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>Open Map</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Page 7: Reception Map Location -->
+            <div class="my-page">
+                <div class="page-content center-content">
+                    <h3 style="margin-bottom: 0;">Wedding Reception</h3>
+
+                    <div
+                        style="margin: 15px 0; padding: 15px; background: rgba(255,255,255,0.5); border-radius: 8px; border: 1px solid rgba(183, 110, 121, 0.2); width: 100%;">
+                        <p
+                            style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose); margin-bottom: 5px;">
+                            When</p>
+                        <p style="font-size: 1rem; font-family: 'Lora', serif; margin-bottom: 2px;">Thursday, 31 Dec
+                            2026
+                        </p>
+                        <p
+                            style="font-size: 1rem; font-family: 'Lora', serif; font-weight: 600; margin-bottom: 12px; color: var(--gold);">
+                            6:00 PM</p>
+
+                        <p
+                            style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose); margin-bottom: 5px;">
+                            Where</p>
+                        <p
+                            style="font-size: 1.1rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; margin-bottom: 2px; color: #4a3c31;">
+                            Ancheril Pavilion</p>
+                        <p
+                            style="font-size: 0.9rem; font-family: 'Cormorant Garamond', serif; font-style: italic; color: #666;">
+                            Mundupalam, Pala</p>
+                    </div>
+
+                    <a href="https://share.google/QQ25g8bJwhOreclMM" target="_blank" rel="noopener noreferrer"
+                        class="map-link-box" aria-label="Open Map for Wedding Reception"
+                        style="height: 50px; flex-direction: row; gap: 8px; font-size: 0.95rem;">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="var(--rose)"
+                            stroke-width="2" fill="none">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>Open Map</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Page 8: Thank You / Back Cover (Hard) -->
+            <div class="my-page" data-density="hard">
+                <div class="page-content center-content">
+                    <h1 class="thank-you">Thank You!</h1>
+                    <p class="invitation-text">Your presence will make our day even more special.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
