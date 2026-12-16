@@ -29,9 +29,10 @@
     justify-content: center;
     align-items: center;
     color: var(--rose);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     transition: background 0.3s, transform 0.3s;
 }
+
 .audio-btn:hover {
     background: rgba(255, 255, 255, 0.95);
     transform: scale(1.1);
@@ -47,8 +48,9 @@
         width: 32px;
         height: 32px;
         opacity: 0.75;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
+
     .audio-btn svg {
         width: 16px;
         height: 16px;
@@ -64,7 +66,8 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100dvh;
-    height: 100dvh; /* Fixed height for proper flex centering on mobile */
+    height: 100dvh;
+    /* Fixed height for proper flex centering on mobile */
     overflow: hidden;
     position: relative;
 }
@@ -77,7 +80,8 @@ body {
     width: 100%;
     height: 100%;
     z-index: 1;
-    pointer-events: auto; /* Let it capture mouse movements */
+    pointer-events: auto;
+    /* Let it capture mouse movements */
 }
 
 /* Page Corner Caricatures */
@@ -87,15 +91,38 @@ body {
     opacity: 0.85;
     pointer-events: none;
     z-index: 10;
-    mix-blend-mode: multiply; /* Makes white background transparent */
-    filter: contrast(1.3) brightness(1.1); /* Forces any slight grey background to pure white so the box disappears */
+    mix-blend-mode: multiply;
+    /* Makes white background transparent */
+    filter: contrast(1.3) brightness(1.1);
+    /* Forces any slight grey background to pure white so the box disappears */
 }
-.corner-tl { top: 15px; left: 15px; width: 100px; }
-.corner-tr { top: 20px; right: 15px; width: 120px; }
-.corner-bl { bottom: 15px; left: 15px; width: 130px; }
-.corner-br { bottom: 20px; right: 15px; width: 110px; }
+
+.corner-tl {
+    top: 15px;
+    left: 15px;
+    width: 100px;
+}
+
+.corner-tr {
+    top: 20px;
+    right: 15px;
+    width: 120px;
+}
+
+.corner-bl {
+    bottom: 15px;
+    left: 15px;
+    width: 130px;
+}
+
+.corner-br {
+    bottom: 20px;
+    right: 15px;
+    width: 110px;
+}
 
 @media (min-width: 601px) {
+
     /* Smoothly animate book position to center the cover */
     #book {
         transition: transform 0.8s ease;
@@ -118,12 +145,14 @@ body {
 }
 
 @media (max-width: 600px) {
+
     /*
      * Portrait mode: StPageFlip shows one full-width page at a time.
      * The book is always centered — no shifting needed for cover/open states.
      */
     .book-container {
-        padding: 5px; /* Minimal padding on mobile so it can stretch fully vertically */
+        padding: 5px;
+        /* Minimal padding on mobile so it can stretch fully vertically */
         overflow: clip;
         justify-content: center;
         align-items: center;
@@ -137,8 +166,13 @@ body {
         overflow: visible;
     }
 
-    .page-content h1 { font-size: 2.3rem !important; }
-    .page-content h2 { font-size: 1.9rem !important; }
+    .page-content h1 {
+        font-size: 2.3rem !important;
+    }
+
+    .page-content h2 {
+        font-size: 1.9rem !important;
+    }
 
     .finger-indicator {
         bottom: 10px;
@@ -162,11 +196,13 @@ body {
     .book-container.is-flipping .my-page {
         will-change: transform;
     }
+
     .book-container.is-flipping .page-corner-img,
     .book-container.is-flipping .floral-divider {
         mix-blend-mode: normal !important;
         filter: none !important;
-        opacity: 0 !important; /* hide briefly during flip — too small to notice */
+        opacity: 0 !important;
+        /* hide briefly during flip — too small to notice */
     }
 }
 
@@ -185,10 +221,11 @@ body {
     justify-content: flex-end;
     gap: 8px;
 }
+
 .finger-indicator svg {
     width: 40px;
     height: 40px;
-    filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.2));
+    filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.2));
 }
 
 /* On mobile: compact icon-only, no bulky text */
@@ -199,35 +236,66 @@ body {
         bottom: 14px;
         right: 14px;
     }
+
     .finger-indicator svg {
         width: 28px;
         height: 28px;
     }
+
     .swipe-text {
-        display: none; /* Hide label on mobile — icon alone is clear enough */
+        display: none;
+        /* Hide label on mobile — icon alone is clear enough */
     }
 }
+
 .swipe-text {
     font-family: 'Outfit', sans-serif;
     color: var(--rose);
     font-size: 1rem;
     font-weight: 600;
-    text-shadow: 0 1px 3px rgba(255,255,255,0.9);
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
     opacity: 0;
     animation: fadeInOut 2.5s infinite ease-in-out;
 }
 
 @keyframes fingerDrag {
-    0% { transform: translate(0, 0) scale(1); opacity: 0; }
-    20% { transform: translate(0, 0) scale(0.9); opacity: 1; }
-    70% { transform: translate(-100px, -10px) scale(0.9); opacity: 1; }
-    100% { transform: translate(-100px, -10px) scale(1); opacity: 0; }
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0;
+    }
+
+    20% {
+        transform: translate(0, 0) scale(0.9);
+        opacity: 1;
+    }
+
+    70% {
+        transform: translate(-100px, -10px) scale(0.9);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-100px, -10px) scale(1);
+        opacity: 0;
+    }
 }
+
 @keyframes fadeInOut {
-    0% { opacity: 0; }
-    20% { opacity: 1; }
-    70% { opacity: 1; }
-    100% { opacity: 0; }
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
 }
 
 /* Main Book Container */
@@ -239,7 +307,8 @@ body {
     align-items: center;
     z-index: 10;
     position: relative;
-    padding: 40px 15px; /* Ensures space around the book */
+    padding: 40px 15px;
+    /* Ensures space around the book */
 }
 
 @media (min-width: 601px) {
@@ -264,21 +333,29 @@ body {
     justify-content: center;
     align-items: center;
     color: var(--rose);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     transition: background 0.3s, transform 0.3s, opacity 0.3s;
 }
+
 .nav-btn:hover {
     background: rgba(255, 255, 255, 0.95);
     transform: translateY(-50%) scale(1.1);
 }
-.prev-btn { left: 5px; }
-.next-btn { right: 5px; }
+
+.prev-btn {
+    left: 5px;
+}
+
+.next-btn {
+    right: 5px;
+}
 
 /* Hide prev button on cover */
 .book-container[data-current-page="0"] .prev-btn {
     opacity: 0;
     pointer-events: none;
 }
+
 /* Hide next button on last spread / back cover */
 .book-container.is-back-cover .next-btn {
     opacity: 0;
@@ -305,13 +382,15 @@ body {
     background-repeat: no-repeat;
     overflow: hidden;
 }
+
 /* Right-side pages binding */
 .my-page.--right {
-    box-shadow: inset 18px 0 25px rgba(0,0,0,0.15), inset -2px 0 5px rgba(255,255,255,0.4);
+    box-shadow: inset 18px 0 25px rgba(0, 0, 0, 0.15), inset -2px 0 5px rgba(255, 255, 255, 0.4);
 }
+
 /* Left-side pages binding */
 .my-page.--left {
-    box-shadow: inset -18px 0 25px rgba(0,0,0,0.15), inset 2px 0 5px rgba(255,255,255,0.4);
+    box-shadow: inset -18px 0 25px rgba(0, 0, 0, 0.15), inset 2px 0 5px rgba(255, 255, 255, 0.4);
 }
 
 /* Remove left pane shadow when book is closed on page 0 */
@@ -334,7 +413,9 @@ body {
     text-align: center;
 }
 
-h1, h2, .thank-you {
+h1,
+h2,
+.thank-you {
     font-family: 'Dancing Script', cursive;
     font-weight: 700;
     color: var(--gold);
@@ -342,9 +423,21 @@ h1, h2, .thank-you {
     text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.2);
 }
 
-h1 { font-size: 2.8rem; line-height: 1.15; }
-h2 { font-size: 2.3rem; }
-h3 { font-size: 1.4rem; margin-top: 10px; color: var(--rose); font-weight: 600; }
+h1 {
+    font-size: 2.8rem;
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: 2.3rem;
+}
+
+h3 {
+    font-size: 1.4rem;
+    margin-top: 10px;
+    color: var(--rose);
+    font-weight: 600;
+}
 
 .subtitle {
     font-size: 1rem;
@@ -361,7 +454,7 @@ h3 { font-size: 1.4rem; margin-top: 10px; color: var(--rose); font-weight: 600; 
     object-fit: cover;
     border-radius: 10px;
     margin: 10px auto;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     border: 3px solid var(--gold-light);
     display: block;
 }
@@ -372,10 +465,13 @@ h3 { font-size: 1.4rem; margin-top: 10px; color: var(--rose); font-weight: 600; 
     left: 50%;
     transform: translateX(-50%);
     width: 80%;
-    height: 120px; /* Takes up the available vertical space below the couple */
-    object-fit: contain; /* Keeps the elegant shape fully visible without cropping */
+    height: 120px;
+    /* Takes up the available vertical space below the couple */
+    object-fit: contain;
+    /* Keeps the elegant shape fully visible without cropping */
     mix-blend-mode: multiply;
-    opacity: 0.6; /* Very subtle watermark filler */
+    opacity: 0.6;
+    /* Very subtle watermark filler */
     pointer-events: none;
 }
 
@@ -383,7 +479,8 @@ h3 { font-size: 1.4rem; margin-top: 10px; color: var(--rose); font-weight: 600; 
     max-width: 250px;
 }
 
-.details, .family-details {
+.details,
+.family-details {
     font-size: 0.9rem;
     line-height: 1.4;
     margin-top: 10px;
@@ -395,6 +492,7 @@ h3 { font-size: 1.4rem; margin-top: 10px; color: var(--rose); font-weight: 600; 
     padding-bottom: 8px;
     border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
 }
+
 .family-details p:last-child {
     border-bottom: none;
     margin-bottom: 0;
@@ -434,7 +532,7 @@ h3 { font-size: 1.4rem; margin-top: 10px; color: var(--rose); font-weight: 600; 
 .map-link-box:hover {
     background: rgba(255, 255, 255, 0.9);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .map-link-box:focus-visible,
@@ -469,21 +567,39 @@ h3 { font-size: 1.4rem; margin-top: 10px; color: var(--rose); font-weight: 600; 
 }
 
 /* Remove old buttons entirely */
-button.prev-btn, button.next-btn {
+button.prev-btn,
+button.next-btn {
     display: none;
 }
 
 /* Responsiveness adjustments */
 @media (max-width: 768px) {
-    .page-corner-img { display: none; }
+    .page-corner-img {
+        display: none;
+    }
 }
 
 @media (max-height: 600px) {
-    h1 { font-size: 2.2rem; }
-    h2 { font-size: 1.8rem; }
-    h3 { font-size: 1.2rem; }
-    .illustration { max-width: 150px; max-height: 180px;}
-    .page-content { padding: 15px; }
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+
+    .illustration {
+        max-width: 150px;
+        max-height: 180px;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
 }
 
 /* --- Calendar & Date Page Styling --- */
@@ -501,14 +617,18 @@ button.prev-btn, button.next-btn {
     color: #4a3c31;
     font-weight: 700;
 }
-.date-header .day, .date-header .month {
+
+.date-header .day,
+.date-header .month {
     font-size: 1rem;
     letter-spacing: 1px;
 }
+
 .date-header .date-num {
     font-size: 2.5rem;
     line-height: 1;
 }
+
 .date-header .divider {
     font-size: 1.5rem;
     font-weight: 300;
@@ -529,18 +649,21 @@ button.prev-btn, button.next-btn {
     margin-bottom: 15px;
     gap: 20px;
 }
+
 .schedule .event {
     display: flex;
     flex-direction: column;
     align-items: center;
     color: #4a3c31;
 }
+
 .event-name {
     font-size: 0.8rem;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #8b5e3c;
 }
+
 .event-time {
     font-size: 1.2rem;
     font-weight: 600;
@@ -551,12 +674,14 @@ button.prev-btn, button.next-btn {
     text-align: center;
     margin-bottom: 15px;
 }
+
 .countdown-section h4 {
     margin: 0 0 5px 0;
     font-weight: 400;
     font-size: 1rem;
     color: #4a3c31;
 }
+
 .countdown-timer {
     font-family: 'Lora', serif;
     font-size: 0.95rem;
@@ -573,6 +698,7 @@ button.prev-btn, button.next-btn {
     width: 90%;
     margin-bottom: 15px;
 }
+
 .calendar-header {
     text-align: center;
     font-family: 'Lora', serif;
@@ -581,6 +707,7 @@ button.prev-btn, button.next-btn {
     color: #4a3c31;
     font-size: 0.9rem;
 }
+
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -589,6 +716,7 @@ button.prev-btn, button.next-btn {
     font-size: 0.85rem;
     color: #4a3c31;
 }
+
 .day-name {
     font-size: 0.7rem;
     color: #8b5e3c;
@@ -596,12 +724,14 @@ button.prev-btn, button.next-btn {
     padding-bottom: 4px;
     margin-bottom: 4px;
 }
+
 .calendar-grid div {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 24px;
 }
+
 .highlighted span {
     background-color: #5a4033;
     color: #fff;
@@ -622,6 +752,7 @@ button.prev-btn, button.next-btn {
     font-size: 0.9rem;
     transition: opacity 0.3s;
 }
+
 .add-to-calendar:hover {
     opacity: 0.7;
 }
@@ -634,6 +765,7 @@ button.prev-btn, button.next-btn {
     margin: 10px auto;
     filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.2));
 }
+
 .cover-ornament-svg {
     width: 200px;
     height: 160px;
@@ -647,6 +779,7 @@ button.prev-btn, button.next-btn {
     margin: 6px auto;
     filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.18));
 }
+
 .invite-wreath-svg {
     width: 160px;
     height: 160px;
@@ -669,18 +802,20 @@ button.prev-btn, button.next-btn {
     border-radius: 50%;
     object-fit: cover;
     object-position: center;
-    border: 2.5px solid var(--rose);
     background-color: rgba(255, 255, 240, 0.92);
     display: block;
 }
 
-.portrait-photo-groom {
-    border-color: var(--gold);
-}
-
 @media (max-height: 600px) {
-    .cover-ornament-svg { width: 150px; height: 120px; }
-    .invite-wreath-svg { width: 120px; height: 120px; }
+    .cover-ornament-svg {
+        width: 150px;
+        height: 120px;
+    }
+
+    .invite-wreath-svg {
+        width: 120px;
+        height: 120px;
+    }
 }
 
 /* --- Romantic Quote Page --- */
@@ -743,7 +878,18 @@ button.prev-btn, button.next-btn {
 }
 
 @keyframes pulse {
-    0% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(1.2); opacity: 1; }
-    100% { transform: scale(1); opacity: 0.8; }
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
 }
